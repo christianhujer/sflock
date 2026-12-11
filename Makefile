@@ -25,7 +25,7 @@ all: $(PROGRAMNAME)
 .PHONY: clean
 ## Removes the generated files.
 clean:
-	$(RM) $(PROGRAMNAME) *.[ado]
+	$(RM) -r $(PROGRAMNAME) *.[ado] $(PROGRAMNAME).dSYM/
 
 .PHONY: tags
 ## Creates a tags file.
