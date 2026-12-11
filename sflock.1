@@ -7,6 +7,7 @@ sflock \- Lock file and execute command.
 .SH DESCRIPTION
 .B sflock
 locks the \fILOCKFILENAME\fR and executes \fICOMMAND\fR with \fIARGS\fR.
+If \fILOCKFILENAME\fR cannot be locked, \fIsflock\fR prints an error message and exits with 1 instead of executing the command.
 .SH AUTHOR
 Written by Christian Hujer.
 .SH REPORTING BUGS

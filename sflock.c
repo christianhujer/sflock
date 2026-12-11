@@ -9,7 +9,7 @@ void attemptLock(const char *lockFileName)
 {
     int fd = open(lockFileName, O_CREAT | O_WRONLY, 0666);
     if (fd < 0 || flock(fd, LOCK_EX))
-        warn("Cannot lock %s", lockFileName);
+        err(EXIT_FAILURE, "Cannot lock %s", lockFileName);
 }
 
 int main(int argc, char *argv[])
