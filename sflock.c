@@ -15,7 +15,7 @@ void attemptLock(const char *lockFileName)
 int main(int argc, char *argv[])
 {
     if (argc < 3)
-        errx(EXIT_FAILURE, "Not enough arguments.\nUsage: %s LOCKFILENAME COMMAND...\n", argv[0]);
+        errx(EXIT_FAILURE, "Not enough arguments.\nUsage: %s LOCKFILENAME COMMAND [ARGS]...\n", argv[0]);
     attemptLock(argv[1]);
     argv += 2;  // Skip our own command name and LOCKFILENAME.
     execvp(argv[0], argv);
