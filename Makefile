@@ -14,7 +14,7 @@ BINDIR?=$(PREFIX)bin/
 MANDIR=$(PREFIX)/share/man/
 
 CPPFLAGS:=-MMD
-CFLAGS:=-std=gnu99 -W -Wall -pedantic -Werror -fdiagnostics-show-option -Wno-unused-parameter -g
+CFLAGS:=-std=gnu99 -W -Wall -pedantic -Werror -fdiagnostics-show-option -g
 
 PROGRAMNAME:=sflock
 
