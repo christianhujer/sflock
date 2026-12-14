@@ -11,14 +11,14 @@
 #include <err.h>
 #include <stdlib.h>
 
-void attemptLock(const char *lockFileName)
+static void attemptLock(const char *lockFileName)
 {
     int fd = open(lockFileName, O_CREAT | O_WRONLY, 0666);
     if (fd < 0 || flock(fd, LOCK_EX))
         err(EXIT_FAILURE, "Cannot lock %s", lockFileName);
 }
 
-int main(int argc, char *argv[])
+int main(const int argc, char *argv[])
 {
     if (argc < 3)
         errx(EXIT_FAILURE, "Not enough arguments.\nUsage: %s LOCKFILENAME COMMAND [ARGS]...\n", argv[0]);
