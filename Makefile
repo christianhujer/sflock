@@ -1,4 +1,4 @@
-# Copyright (C) 2014 Christian Hujer.
+# Copyright (C) 2015-2026 Christian Hujer.
 # All rights reserved.
 # Licensed under GPLv3.
 # See file LICENSE in the root directory of this project.

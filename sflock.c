@@ -1,4 +1,10 @@
-#include <stddef.h>
+/* Copyright (C) 2015-2026 Christian Hujer.
+ * All rights reserved.
+ * Licensed under GPLv3.
+ * See file LICENSE in the root directory of this project.
+ */
+
+#include <fcntl.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/file.h>
