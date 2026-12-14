@@ -1,20 +1,42 @@
-.TH sflock 1
+.TH sflock 1 "December 2026"
 .SH NAME
-sflock \- Lock file and execute command.
+sflock \- lock a file and execute a command.
 .SH SYNOPSIS
 .B sflock
-\fILOCKFILENAME\fR \fICOMMAND\fR [\fIARGS\fR]...
+\fILOCKFILENAME\fR \fICOMMAND\fR [\fIARGS...\fR]
 .SH DESCRIPTION
 .B sflock
-locks the \fILOCKFILENAME\fR and executes \fICOMMAND\fR with \fIARGS\fR.
-If \fILOCKFILENAME\fR cannot be locked, \fIsflock\fR prints an error message and exits with 1 instead of executing the command.
+locks the \fILOCKFILENAME\fR exclusively and executes \fICOMMAND\fR with \fIARGS\fR.
+The file \fILOCKFILENAME\fR is created if it does not exist, with read/write permissions for all users (subject to umask).
+It waits indefinitely until the lock on \fILOCKFILENAME\fR is obtained.
+If the file \fILOCKFILENAME\fR did not exist and could not be created, or if the lock on \fILOCKFILENAME\fR could not be obtained, or if \fICOMMAND\fR could not be executed, \fIsflock\fR prints an error message to standard error and exits with \fIEXIT_FAILURE\fR (usually 1).
+If \fICOMMAND\fR is executed successfully, \fIsflock\fR exits with the exit status of \fICOMMAND\fR.
+The lock is released automatically when \fICOMMAND\fR finishes.
+.SH EXIT STATUS
+.TP
+.B 0
+The command was executed and completed successfully.
+.TP
+.B 1
+An error occurred (insufficient arguments, failed to create/lock file, or failed to execute command).
+.TP
+.I Other
+The exit status of the executed \fICOMMAND\fR.
+.SH EXAMPLES
+Lock \fI/var/lock/myjob.lock\fR and run \fImyjob\fR with arguments:
+.nf
+\fBsflock\fR /var/lock/myjob.lock /usr/local/bin/myjob --flag arg1
+.fi
 .SH AUTHOR
 Written by Christian Hujer.
 .SH REPORTING BUGS
-Report bugs via <https://github.com/christianhujer/sflock/issues>
+Report bugs via <https://github.com/christianhujer/sflock/issues>.
 .SH COPYRIGHT
 Copyright © 2015-2026 Christian Hujer.
-License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
 .br
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.
+.SH SEE ALSO
+.BR flock (2),
+.BR exec (3)
