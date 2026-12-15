@@ -1,0 +1,6 @@
+# Ignore everything in this directory except the Makefile and this .gitignore.
+# Marker files created by `make tap` (cleaned on exit, but ignored in case of
+# interruption) are covered by the blanket rule below.
+*
+!Makefile
+!.gitignore

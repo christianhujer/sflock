@@ -40,6 +40,11 @@ tags: $(wildcard *.[ch])
 indent:
 	indent -npro -kr -nut -l1000 -c1 $(wildcard *.c)
 
+.PHONY: test
+## Runs the test suite.
+test: all
+	$(MAKE) -C make-test
+
 $(PROGRAMNAME).1.v: $(PROGRAMNAME).1 VERSION
 	sed "s/@VERSION@/$(VERSION)/" $(PROGRAMNAME).1 > $@
 
